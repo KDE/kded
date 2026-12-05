@@ -72,7 +72,9 @@ Kded::Kded()
     session.registerObject(QStringLiteral("/kded"), this);
 
     m_pTimer->setSingleShot(true);
-    connect(m_pTimer, &QTimer::timeout, this, static_cast<void (Kded::*)()>(&Kded::recreate));
+    connect(m_pTimer, &QTimer::timeout, this, [this] {
+        recreate(false);
+    });
 
     initModules();
 }
@@ -352,11 +354,6 @@ void Kded::updateResourceList()
             readDirectory(dir);
         }
     }
-}
-
-void Kded::recreate()
-{
-    recreate(false);
 }
 
 void Kded::recreate(bool initial)

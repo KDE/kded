@@ -109,11 +109,6 @@ public Q_SLOTS:
     void initModules();
 
     /**
-     * Recreate the database file
-     */
-    void recreate();
-
-    /**
      * Recreating finished
      */
     void recreateDone();
