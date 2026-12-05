@@ -73,10 +73,19 @@ Kded::Kded()
 
     m_pTimer->setSingleShot(true);
     connect(m_pTimer, &QTimer::timeout, this, [this] {
-        recreate(false);
+        updateDirWatch(); // Update tree first, to be sure to miss nothing.
+        KSycoca::self()->ensureCacheValid();
+        updateResourceList();
     });
 
     initModules();
+
+    updateDirWatch(); // this would search all the directories
+
+    if (bCheckSycoca) {
+        KSycoca::self()->ensureCacheValid();
+    }
+    updateResourceList();
 }
 
 Kded::~Kded()
@@ -356,25 +365,6 @@ void Kded::updateResourceList()
     }
 }
 
-void Kded::recreate(bool initial)
-{
-    // Using KLauncher here is difficult since we might not have a
-    // database
-
-    if (!initial) {
-        updateDirWatch(); // Update tree first, to be sure to miss nothing.
-        KSycoca::self()->ensureCacheValid();
-        updateResourceList();
-    } else {
-        updateDirWatch(); // this would search all the directories
-
-        if (bCheckSycoca) {
-            KSycoca::self()->ensureCacheValid();
-        }
-        updateResourceList();
-    }
-}
-
 void Kded::dirDeleted(const QString &path)
 {
     update(path);
@@ -553,8 +543,6 @@ int main(int argc, char *argv[])
     KCrash::setFlags(KCrash::AutoRestart);
 
     std::unique_ptr<Kded> kded = std::make_unique<Kded>();
-
-    kded->recreate(true); // initial
 
     if (bCheckUpdates) {
         (void)new KUpdateD; // Watch for updates
