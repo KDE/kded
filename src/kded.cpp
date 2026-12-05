@@ -364,20 +364,15 @@ void Kded::recreate(bool initial)
     if (!initial) {
         updateDirWatch(); // Update tree first, to be sure to miss nothing.
         KSycoca::self()->ensureCacheValid();
-        recreateDone();
+        updateResourceList();
     } else {
         updateDirWatch(); // this would search all the directories
 
         if (bCheckSycoca) {
             KSycoca::self()->ensureCacheValid();
         }
-        recreateDone();
+        updateResourceList();
     }
-}
-
-void Kded::recreateDone()
-{
-    updateResourceList();
 }
 
 void Kded::dirDeleted(const QString &path)

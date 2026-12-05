@@ -109,11 +109,6 @@ public Q_SLOTS:
     void initModules();
 
     /**
-     * Recreating finished
-     */
-    void recreateDone();
-
-    /**
      * Collect all directories to watch
      */
     void updateDirWatch();
