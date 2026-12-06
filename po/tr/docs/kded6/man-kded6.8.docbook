@@ -183,18 +183,6 @@
 >).</para>
 </listitem>
 </varlistentry>
-<varlistentry>
-<term
-><option
->DelayedCheck</option
-></term>
-<listitem
-><para
->İlk sycoca güncellemesinin başlangıçtan bir dakika sonraya kadar geciktirilip geciktirilmemesi (varsayılan: <constant
->false</constant
->).</para>
-</listitem>
-</varlistentry>
 </variablelist>
 </para>
 
