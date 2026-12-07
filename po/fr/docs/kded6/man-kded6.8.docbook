@@ -183,18 +183,6 @@
 >).</para>
 </listitem>
 </varlistentry>
-<varlistentry>
-<term
-><option
->DelayedCheck</option
-></term>
-<listitem
-><para
->Retarder ou non la mise à jour initiale de « sycoca » jusqu'à environ une minute après le démarrage (Par défaut : <constant
->False</constant
->).</para>
-</listitem>
-</varlistentry>
 </variablelist>
 </para>
 

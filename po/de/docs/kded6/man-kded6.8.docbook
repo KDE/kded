@@ -183,18 +183,6 @@
 >.</para>
 </listitem>
 </varlistentry>
-<varlistentry>
-<term
-><option
->DelayedCheck</option
-></term>
-<listitem
-><para
->Ob das Ausführen der ursprünglichen Aktualisierung von „sycoca“ etwa eine Minute nach dem Start verzögert wird. Voreinstellung ist <constant
->false</constant
->.</para>
-</listitem>
-</varlistentry>
 </variablelist>
 </para>
 
