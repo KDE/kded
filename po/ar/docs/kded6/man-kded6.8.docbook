@@ -183,18 +183,6 @@
 >).</para>
 </listitem>
 </varlistentry>
-<varlistentry>
-<term
-><option
->DelayedCheck</option
-></term>
-<listitem
-><para
->هل يجب تأخير تحديث sycoca الأولي حتى حوالي دقيقة بعد البدء (المبدئي: <constant
->false</constant
->).</para>
-</listitem>
-</varlistentry>
 </variablelist>
 </para>
 
