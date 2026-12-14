@@ -27,9 +27,17 @@ target_link_libraries(kded6
     KF6::ConfigCore
 )
 
+include(CheckSymbolExists)
+check_symbol_exists(malloc_trim "malloc.h" HAVE_MALLOC_TRIM)
+
 target_compile_definitions(kded6 PRIVATE
     KCONF_UPDATE_EXE="$<TARGET_FILE:KF6::kconf_update>"
 )
+if (HAVE_MALLOC_TRIM)
+    target_compile_definitions(kded6 PRIVATE HAVE_MALLOC_TRIM=1)
+else()
+    target_compile_definitions(kded6 PRIVATE HAVE_MALLOC_TRIM=0)
+endif()
 
 install(TARGETS kded6 ${KF_INSTALL_TARGETS_DEFAULT_ARGS} )
 

@@ -35,6 +35,11 @@
 
 #include <memory>
 
+#if HAVE_MALLOC_TRIM
+#include <chrono>
+#include <malloc.h>
+#endif
+
 Kded *Kded::_self = nullptr;
 
 static bool bCheckSycoca;
@@ -173,6 +178,14 @@ void Kded::initModules()
             unloadModule(module.pluginId());
         }
     }
+
+#if HAVE_MALLOC_TRIM
+    // Return fragmented heap pages left over from KSycoca and module
+    // initialization once asynchronous startup work has settled.
+    QTimer::singleShot(std::chrono::seconds(10), this, [] {
+        malloc_trim(0);
+    });
+#endif
 }
 
 void Kded::noDemandLoad(const QString &obj)
