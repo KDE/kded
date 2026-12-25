@@ -183,18 +183,6 @@
 >).</para>
 </listitem>
 </varlistentry>
-<varlistentry>
-<term
-><option
->DelayedCheck</option
-></term>
-<listitem
-><para
->Of het initiële bijwerken van sycoca moet worden uitgesteld tot ongeveer een minuut na opstarten (standaard: <constant
->false</constant
->).</para>
-</listitem>
-</varlistentry>
 </variablelist>
 </para>
 
