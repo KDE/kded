@@ -44,7 +44,7 @@
 <releaseinfo
 >Frameworks 6</releaseinfo>
 <productname
->Frameworks del KDE</productname>
+>Frameworks de KDE</productname>
 
 </refentryinfo>
 
@@ -182,18 +182,6 @@
 ><para
 >Per a realitzar les actualitzacions pendents del KConfig durant l'arrencada (predeterminat: <constant
 >true</constant
->).</para>
-</listitem>
-</varlistentry>
-<varlistentry>
-<term
-><option
->DelayedCheck</option
-></term>
-<listitem
-><para
->Per a retardar l'actualització inicial de «sycoca» prop d'un minut després de començar (predeterminat: <constant
->false</constant
 >).</para>
 </listitem>
 </varlistentry>
